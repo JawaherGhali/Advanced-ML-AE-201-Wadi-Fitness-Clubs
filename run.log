@@ -1,0 +1,269 @@
+(12000, 16)
+     row_id member_id period_end  ...   age  price_sar  complaints_90d
+0  MR100000    M52660 2025-01-01  ...  23.0      323.0             3.0
+1  MR100001    M50747 2025-01-01  ...  31.0      440.0             2.0
+2  MR100002    M53368 2025-01-01  ...   NaN      310.0             4.0
+3  MR100003    M51396 2025-01-01  ...   NaN      291.0             2.0
+4  MR100004    M51815 2025-01-01  ...  29.0      404.0             1.0
+
+[5 rows x 13 columns]
+<class 'pandas.DataFrame'>
+RangeIndex: 12000 entries, 0 to 11999
+Data columns (total 16 columns):
+ #   Column             Non-Null Count  Dtype         
+---  ------             --------------  -----         
+ 0   row_id             12000 non-null  str           
+ 1   member_id          12000 non-null  str           
+ 2   period_end         12000 non-null  datetime64[us]
+ 3   club               12000 non-null  str           
+ 4   plan               12000 non-null  str           
+ 5   joined_channel     12000 non-null  str           
+ 6   payment_method     12000 non-null  str           
+ 7   tenure_months      12000 non-null  float64       
+ 8   visits_last_30d    12000 non-null  float64       
+ 9   visits_prev_30d    12000 non-null  float64       
+ 10  age                10672 non-null  float64       
+ 11  price_sar          12000 non-null  float64       
+ 12  complaints_90d     12000 non-null  float64       
+ 13  lapsed             12000 non-null  int64         
+ 14  exit_survey_score  12000 non-null  int64         
+ 15  member_lapse_rate  12000 non-null  float64       
+dtypes: datetime64[us](1), float64(7), int64(2), str(6)
+memory usage: 1.5 MB
+row_id                  0
+member_id               0
+period_end              0
+club                    0
+plan                    0
+joined_channel          0
+payment_method          0
+tenure_months           0
+visits_last_30d         0
+visits_prev_30d         0
+age                  1328
+price_sar               0
+complaints_90d          0
+lapsed                  0
+exit_survey_score       0
+member_lapse_rate       0
+dtype: int64
+row_id               12000
+member_id             2936
+period_end             540
+club                     9
+plan                     4
+joined_channel           4
+payment_method           3
+tenure_months           59
+visits_last_30d         27
+visits_prev_30d         27
+age                     55
+price_sar              352
+complaints_90d           5
+lapsed                   2
+exit_survey_score        6
+member_lapse_rate       70
+dtype: int64
+0
+                        Data Type  Missing Values  Missing %  Unique Values
+row_id                        str               0       0.00          12000
+member_id                     str               0       0.00           2936
+period_end         datetime64[us]               0       0.00            540
+club                          str               0       0.00              9
+plan                          str               0       0.00              4
+joined_channel                str               0       0.00              4
+payment_method                str               0       0.00              3
+tenure_months             float64               0       0.00             59
+visits_last_30d           float64               0       0.00             27
+visits_prev_30d           float64               0       0.00             27
+age                       float64            1328      11.07             55
+price_sar                 float64               0       0.00            352
+complaints_90d            float64               0       0.00              5
+lapsed                      int64               0       0.00              2
+exit_survey_score           int64               0       0.00              6
+member_lapse_rate         float64               0       0.00             70
+Columns with missing values: ['age']
+Duplicate rows: 0
+Duplicate row IDs: 0
+(12000, 9) (12000,)
+Development months: [Period('2025-01', 'M'), Period('2025-02', 'M'), Period('2025-03', 'M'), Period('2025-04', 'M'), Period('2025-05', 'M'), Period('2025-06', 'M'), Period('2025-07', 'M'), Period('2025-08', 'M'), Period('2025-09', 'M'), Period('2025-10', 'M'), Period('2025-11', 'M'), Period('2025-12', 'M'), Period('2026-01', 'M'), Period('2026-02', 'M')]
+Test months: [Period('2026-03', 'M'), Period('2026-04', 'M'), Period('2026-05', 'M'), Period('2026-06', 'M')]
+Development: (9467, 17)
+Test: (2533, 17)
+        count    percent
+lapsed                  
+0        7351  77.648674
+1        2116  22.351326
+1 3365 1292 2025-05 2025-07 member overlap 0.7360681114551083
+2 4706 1344 2025-07 2025-09 member overlap 0.7938988095238095
+3 6017 1367 2025-09 2025-11 member overlap 0.8244330651060717
+4 7361 1410 2025-11 2026-01 member overlap 0.8702127659574468
+Train: (7361, 9)
+Validation: (1410, 9)
+        Train  Validation
+lapsed                   
+0       78.64       74.26
+1       21.36       25.74
+             model  fold        AP  ...   FN  saving_per_row  expected_cost
+0        No action     1  0.203560  ...  263        0.000000       157800.0
+1  Low visits rule     1  0.366202  ...  158        7.198142       148500.0
+2        No action     2  0.214286  ...  288        0.000000       172800.0
+3  Low visits rule     2  0.376578  ...  173        7.849702       162250.0
+4        No action     3  0.243599  ...  333        0.000000       199800.0
+5  Low visits rule     3  0.433025  ...  204        9.162399       187275.0
+6        No action     4  0.257447  ...  363        0.000000       217800.0
+7  Low visits rule     4  0.450589  ...  219       10.319149       203250.0
+
+[8 rows x 12 columns]
+                       AP           ... saving_per_row          
+                     mean      std  ...           mean       std
+model                               ...                         
+Low visits rule  0.406599  0.04150  ...       8.632348  1.389932
+No action        0.229723  0.02506  ...       0.000000  0.000000
+
+[2 rows x 10 columns]
+Candidate inputs ['club', 'plan', 'joined_channel', 'payment_method', 'tenure_months', 'visits_last_30d', 'visits_prev_30d', 'price_sar', 'complaints_90d']
+Excluded: ['row_id', 'member_id', 'period_end', 'age', 'lapsed', 'exit_survey_score', 'member_lapse_rate', 'month']
+Numeric: ['tenure_months', 'visits_last_30d', 'visits_prev_30d', 'price_sar', 'complaints_90d']
+Categorical: ['club', 'plan', 'joined_channel', 'payment_method']
+(7361, 25) (1410, 25)
+     club       plan  ...  price_sar  complaints_90d
+0  CLUB-H    monthly  ...      323.0             3.0
+1  CLUB-A    student  ...      440.0             2.0
+2  CLUB-G     annual  ...      310.0             4.0
+3  CLUB-A  quarterly  ...      291.0             2.0
+4  CLUB-D  quarterly  ...      404.0             1.0
+
+[5 rows x 9 columns]
+   num__tenure_months  ...  cat__payment_method_direct_debit
+0            0.408212  ...                               0.0
+1           -1.057493  ...                               0.0
+2           -0.980350  ...                               0.0
+3            0.022500  ...                               0.0
+4            1.488205  ...                               0.0
+
+[5 rows x 25 columns]
+exit_survey_score     0    1    2    3    4    5
+lapsed                                          
+0                  7351    0    0    0    0    0
+1                     0  435  409  404  435  433
+Single-development-record members: 824 aggregate equals own label: 0.8907766990291263
+Aggregate matches development mean (rounded): 0.532058730326397
+                 stage  mean_AUC   std_AUC    change
+0  Both suspect fields  0.999943  0.000073       NaN
+1   Remove exit survey  0.912290  0.005852 -0.087653
+2          Remove both  0.778939  0.011494 -0.133352
+Last validation AUC 0.7648798482348885
+        row_id  lapsed         p  fold
+4054  MR104054       0  0.023718     1
+4055  MR104055       0  0.096675     1
+4056  MR104056       0  0.046984     1
+4057  MR104057       0  0.221578     1
+4058  MR104058       0  0.075496     1
+Last validation AUC 0.7563233270448692
+        row_id  lapsed         p  fold
+4054  MR104054       0  0.021666     1
+4055  MR104055       0  0.043595     1
+4056  MR104056       0  0.054715     1
+4057  MR104057       0  0.150298     1
+4058  MR104058       0  0.053020     1
+                           AP            ... saving_per_row          
+                         mean       std  ...           mean       std
+model                                    ...                         
+Gradient boosting    0.488615  0.040083  ...       9.888934  1.346454
+Logistic regression  0.522178  0.022747  ...      10.469259  1.422166
+Low visits rule      0.406599  0.041500  ...       8.632348  1.389932
+No action            0.229723  0.025060  ...       0.000000  0.000000
+
+[4 rows x 6 columns]
+Highest mean AP: Logistic regression
+Linear Brier 0.14531733712275124 log loss 0.44830154847565146
+Trees Brier 0.1500391451860368 log loss 0.4621531252550168
+Linear threshold 0.3182051282051282 Trees threshold 0.3182051282051282
+   threshold  coverage     saving
+0   0.166667  0.199704  10.497875
+1   0.180000  0.199704  10.497875
+2   0.199744  0.199704  10.497875
+3   0.219487  0.199704  10.497875
+4   0.239231  0.199704  10.497875
+Linear {'AP': 0.52005365002208, 'AUC': 0.778312693623602, 'coverage': np.float64(0.1997044152965084), 'recall': np.float64(0.4482758620689655), 'precision': np.float64(0.517113783533765), 'FPR': np.float64(0.12530004800768124), 'FP': 522, 'FN': 688, 'saving_per_row': np.float64(10.497875484943654), 'expected_cost': np.float64(691375.0)}
+Trees {'AP': 0.48582734773058256, 'AUC': 0.7625411886270689, 'coverage': np.float64(0.1997044152965084), 'recall': np.float64(0.4314354450681636), 'precision': np.float64(0.4976873265494912), 'FPR': np.float64(0.13034085453672586), 'FP': 543, 'FN': 709, 'saving_per_row': np.float64(9.915943099944577), 'expected_cost': np.float64(694525.0)}
+              n  positives      rate  ...   FN  saving_per_row  expected_cost
+plan                                  ...                                    
+annual     1364        289  0.211877  ...  167        8.449413       161875.0
+monthly    1378        274  0.198839  ...  224        3.809869       159150.0
+quarterly  1363        267  0.195891  ...  168        7.501834       149975.0
+student    1308        417  0.318807  ...  129       22.801988       220375.0
+
+[4 rows x 13 columns]
+Weakest plan: monthly
+Recall interval (approx.): 0.14124351712650174 0.23250037147765262
+           visits_last_30d  visits_prev_30d  complaints_90d         p    lapsed
+plan                                                                           
+annual           10.382698        10.404692        1.642962  0.213917  0.211877
+monthly          10.478955        10.588534        1.622642  0.140941  0.198839
+quarterly        10.327219        10.449743        1.596478  0.176331  0.195891
+student          10.734709        10.008410        1.681957  0.313823  0.318807
+           club  joined_channel  ...  price_sar  complaints_90d
+plan                             ...                           
+annual      0.0             0.0  ...        0.0             0.0
+monthly     0.0             0.0  ...        0.0             0.0
+quarterly   0.0             0.0  ...        0.0             0.0
+student     0.0             0.0  ...        0.0             0.0
+
+[4 rows x 8 columns]
+Weakest tree plan: monthly
+           visits_last_30d  visits_prev_30d         p    lapsed
+plan                                                           
+annual           10.382698        10.404692  0.206122  0.211877
+monthly          10.478955        10.588534  0.141235  0.198839
+quarterly        10.327219        10.449743  0.178895  0.195891
+student          10.734709        10.008410  0.314476  0.318807
+              n    recall  ...  saving_per_row_new  recall_change
+plan                       ...                                   
+annual     1364  0.408304  ...            7.789589      -0.010381
+monthly    1378  0.211679  ...            4.245283      -0.007299
+quarterly  1363  0.337079  ...            5.979457      -0.018727
+student    1308  0.652278  ...           21.636086       0.011990
+
+[4 rows x 10 columns]
+Largest recall change downward: -0.018726591760299616
+Weak linear slice before: 0.18248175182481752 after tree feature: 0.20437956204379562
+Weakest tree plan recall change: -0.007299270072992692
+linear 0.3182051282051282 {'AP': 0.52005365002208, 'AUC': 0.778312693623602, 'coverage': np.float64(0.1997044152965084), 'recall': np.float64(0.4482758620689655), 'precision': np.float64(0.517113783533765), 'FPR': np.float64(0.12530004800768124), 'FP': 522, 'FN': 688, 'saving_per_row': np.float64(10.497875484943654), 'expected_cost': np.float64(691375.0)}
+tree 0.3182051282051282 {'AP': 0.48582734773058256, 'AUC': 0.7625411886270689, 'coverage': np.float64(0.1997044152965084), 'recall': np.float64(0.4314354450681636), 'precision': np.float64(0.4976873265494912), 'FPR': np.float64(0.13034085453672586), 'FP': 543, 'FN': 709, 'saving_per_row': np.float64(9.915943099944577), 'expected_cost': np.float64(694525.0)}
+changed 0.3182051282051282 {'AP': 0.48639962802384373, 'AUC': 0.762082093519887, 'coverage': np.float64(0.1997044152965084), 'recall': np.float64(0.42742582197273454), 'precision': np.float64(0.49306197964847365), 'FPR': np.float64(0.1315410465674508), 'FP': 548, 'FN': 714, 'saving_per_row': np.float64(9.777387770182893), 'expected_cost': np.float64(695275.0)}
+Live validation example {'AP': 0.52005365002208, 'AUC': 0.778312693623602, 'coverage': np.float64(0.07260299279512285), 'recall': np.float64(0.2157177225340818), 'precision': np.float64(0.6844783715012722), 'FPR': np.float64(0.029764762361977917), 'FP': 124, 'FN': 978, 'saving_per_row': np.float64(5.639201921300573), 'expected_cost': np.float64(717675.0)}
+      model    effect      lo95      hi95  adjusted_lower  adjusted_upper
+0      tree -0.581932 -1.169871 -0.014244       -1.264606        0.060530
+1  improved -0.720488 -1.320983 -0.110598       -1.439571       -0.036653
+Verdict: linear (keep linear if no challenger clears the minimum)
+Frozen policy: linear ['club', 'plan', 'joined_channel', 'payment_method', 'tenure_months', 'visits_last_30d', 'visits_prev_30d', 'price_sar', 'complaints_90d'] 0.3182051282051282
+{
+  "AP": 0.5487600666595062,
+  "AUC": 0.755881673731181,
+  "coverage": 0.19936833793920253,
+  "recall": 0.38543046357615895,
+  "precision": 0.5762376237623762,
+  "FPR": 0.1203599550056243,
+  "FP": 214,
+  "FN": 464,
+  "saving_per_row": 12.248322147651006,
+  "expected_cost": 421975.0,
+  "Brier": 0.18041648479603464,
+  "threshold": 0.3182051282051282,
+  "model": "linear",
+  "n": 2533,
+  "total_expected_saving": 31025.0
+}
+Confusion matrix:
+[[1564  214]
+ [ 464  291]]
+             n  positives      rate  ...   FN  saving_per_row  expected_cost
+plan                                 ...                                    
+annual     629        195  0.310016  ...  121       12.440382       109175.0
+monthly    598        183  0.306020  ...  151        5.560201       106475.0
+quarterly  664        147  0.221386  ...  103        7.078313        83500.0
+student    642        230  0.358255  ...   89       23.637072       122825.0
+
+[4 rows x 13 columns]
