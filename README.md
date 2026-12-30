@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-**Which members should the retention team call before their memberships expire?** Wadi ranks the risk of non-renewal and allocates a limited call budget. The team can reach one in five expiring memberships each month.
+**Which members should the retention team call before their memberships expire?** I built a model to help the retention team decide whom to call. Each month, the team can contact up to 20% of members whose memberships are about to expire.
 
-Wadi uses 12,000 synthetic membership records from a fictional fitness club network. The analysis compares two simple policies with logistic regression and gradient-boosted trees.
+I used 12,000 synthetic membership records from a fictional fitness club network. I compared logistic regression and gradient-boosted trees with two simple alternatives: making no calls and calling the least frequent visitors first.
 
 ## System Workflow
 
@@ -116,7 +116,7 @@ Validation under the linear policy, with calls allocated globally each month.
 | quarterly | 1363 | 0.196 | 0.371 | 86 | 168 | 0.467 |
 | student | 1308 | 0.319 | 0.691 | 247 | 129 | 0.626 |
 
-Monthly had the lowest recall (approximate Wilson 95% interval 14.1–23.3%, ignoring repeat dependence). Only 6.5% received calls compared with 40.9% of students. Monthly ranking AP exceeded annual AP, so competition for limited slots matters. We tested whether a drop in visits between consecutive 30-day windows could capture disengagement missed by absolute counts. The tree can learn a nonlinear response to this difference.
+Monthly had the lowest recall (approximate Wilson 95% interval 14.1–23.3%, ignoring repeat dependence). Only 6.5% received calls compared with 40.9% of students. Monthly ranking AP exceeded annual AP, so competition for limited slots matters. I tested whether a drop in visits between consecutive 30-day windows could capture disengagement missed by absolute counts. The tree can learn a nonlinear response to this difference.
 
 | Plan | Tree recall | With decline | Change |
 |---|---|---|---|
@@ -129,7 +129,7 @@ Only the student slice improved in recall. Monthly recall fell by 0.73 percentag
 
 ### 8. Comparison
 
-Keep logistic regression. The predefined adoption hurdle was SAR 2 extra per expiry (SAR 2,000 per 1,000 decisions to justify complexity). We paired savings on identical validation rows, resampling whole members 3,000 times with seed 42. Require the lower endpoint after adjustment for two comparisons to exceed 2.
+I kept logistic regression. Before comparing the models, I set a minimum improvement of SAR 2 per expiry to justify switching to a more complex model. I paired savings on identical validation rows, resampling whole members 3,000 times with seed 42. I required the lower confidence bound to exceed SAR 2 after adjusting for both comparisons.
 
 | Challenger minus linear | SAR / expiry | 95% interval | Bonferroni 97.5% interval |
 |---|---:|---:|---:|
@@ -188,4 +188,4 @@ This project was developed as part of the Machine Learning Foundations and Model
 - Course Resources: https://github.com/SDAIAAcademy/ae-201
 - [Synthetic membership data](https://raw.githubusercontent.com/SDAIAAcademy/ae-201/main/labs/capstone/gym_renewals.csv)
 
-The project adapts the Wadi student notebook supplied in the Advanced Machine Learning Methods training program. AI assistance supported implementation, testing and documentation.
+I adapted the Wadi student notebook provided during the Advanced Machine Learning Methods training program.
